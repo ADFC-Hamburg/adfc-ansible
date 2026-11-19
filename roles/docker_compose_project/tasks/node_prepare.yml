@@ -16,7 +16,8 @@
   loop_control:
     loop_var: secret
     label: "{{ secret.key }}"
-  delegate_to: "{{ dcp_secret_source }}"
+  # delegate_to wird in Schleifen vor dem when ausgewertet, darf also nie leer sein
+  delegate_to: "{{ dcp_secret_source | default(dcp_node, true) }}"
   register: dcp_secret_slurp
   failed_when: false
   no_log: true
