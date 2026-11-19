@@ -5,7 +5,7 @@ rocketchat_test_root_url: https://chat-test.hamburg.adfc.de
 rocketchat_test_mongodb_version: "6.0"
 
 # renovate: datasource=docker depName=registry.rocket.chat/rocketchat/rocket.chat
-rocketchat_live_version: "8.5.1"
+rocketchat_live_version: "8.9.1"
 rocketchat_live_root_url: https://chat.hamburg.adfc.de
 # renovate: datasource=docker depName=mongodb/mongodb-community-server
 rocketchat_live_mongodb_version: "8.0-ubi8"
