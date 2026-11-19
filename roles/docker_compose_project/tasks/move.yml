@@ -114,15 +114,6 @@
 
 # ---- Downtime vorbei ----
 
-- name: Disable compose file of {{ compose_project_name }} on {{ dcp_source }}
-  ansible.builtin.command:
-    argv:
-      - mv
-      - "{{ docker_dir }}/compose.yml"
-      - "{{ docker_dir }}/compose.yml.moved"
-    removes: "{{ docker_dir }}/compose.yml"
-  delegate_to: "{{ dcp_source }}"
-
 - name: Delete old Docker images on {{ dcp_target }}
   ansible.builtin.command:
     argv:

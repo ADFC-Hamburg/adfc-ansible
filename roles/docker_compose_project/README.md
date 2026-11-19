@@ -54,7 +54,7 @@ verschoben:
 1. Ziel vorbereiten: Compose File, Secrets (von der Quelle kopiert), `docker compose pull`
 2. ggf. Backup (nur wenn sich das Compose File dabei auch ändert)
 3. Quelle stoppen, Hetzner Volumes aushängen, abhängen, am Ziel anhängen und mounten
-4. Ziel starten, auf der Quelle `compose.yml` nach `compose.yml.moved` umbenennen
+4. Ziel starten (die Quelle behält ihr Compose File als Standby)
 
 Lokale Docker Volumes (Volumes im `compose_block`, die nicht als
 `hetzner_volumes` unter `/var/lib/docker/volumes/docker-<projekt>_<volume>`
@@ -69,7 +69,18 @@ und das Projekt wieder gestartet. Verschieben auf einen anderen Server geht
 erst, wenn alle Hetzner Volumes des Projekts existieren.
 
 Projekte ohne Volumes werden auf neuen Servern zuerst gestartet und danach auf
-den alten gestoppt (`compose.yml.removed`).
+den alten gestoppt.
+
+## Standby
+
+Auf allen tools-Servern, auf denen ein Projekt nicht läuft, hält die Rolle
+`/srv/docker-<projekt>` mit `compose.yml` (mit der IP des jeweiligen Servers)
+und den Secrets (vom aktiven Server kopiert) aktuell. Dort wird aber nichts
+gestartet und kein Hetzner Volume gemountet. Notfalls kann man so von Hand
+umschalten: bei Projekten mit Hetzner Volumes erst auf dem alten Server stoppen
+und die Volumes aushängen, in der Hetzner Cloud umhängen, auf dem neuen Server
+mounten, dann `docker compose up -d`. Danach `nodes` in den group_vars
+anpassen, sonst schiebt der nächste Lauf das Projekt zurück.
 
 ## Server für ein Update leer räumen
 

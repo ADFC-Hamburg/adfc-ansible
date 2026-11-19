@@ -7,6 +7,10 @@
 #
 # Zustandslose Projekte werden auf neuen Servern zuerst gestartet und erst
 # danach auf nicht mehr gewünschten Servern gestoppt.
+#
+# Auf allen übrigen Servern (Standby) werden Verzeichnis, Secrets und Compose
+# File trotzdem aktuell gehalten, aber nichts gestartet und nichts gemountet.
+# So kann man notfalls auch von Hand umschalten.
 
 - name: Plan {{ compose_project_name }}
   ansible.builtin.set_fact:
@@ -63,6 +67,7 @@
       (Hetzner Volumes: {{ dcp_hetzner_volumes | map(attribute='name') | join(', ') }})
       {%- else %}aktualisieren auf {{ dcp_desired | join(', ') }}
       {%- if dcp_remove %}, stoppen auf {{ dcp_remove | join(', ') }}{% endif %}{% endif %}
+      {%- if dcp_hosts | difference(dcp_desired) %}; Standby auf {{ dcp_hosts | difference(dcp_desired) | join(', ') }}{% endif %}
 
 - name: Move {{ compose_project_name }}
   ansible.builtin.include_tasks: move.yml
@@ -92,3 +97,14 @@
   loop: "{{ dcp_remove }}"
   loop_control:
     loop_var: dcp_node
+
+- name: Update {{ compose_project_name }} on standby servers
+  ansible.builtin.include_tasks: node_prepare.yml
+  when: not (docker_compose_plan_only | bool)
+  loop: "{{ dcp_hosts | difference(dcp_desired) }}"
+  loop_control:
+    loop_var: dcp_node
+  vars:
+    # Secrets immer vom aktiven Server, damit beide Server dieselben haben
+    dcp_secret_source: "{{ dcp_desired[0] }}"
+    dcp_mount_volumes: false
