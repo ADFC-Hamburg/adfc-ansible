@@ -26,7 +26,7 @@ docker_compose_project_wiki:
         labels:
           - "com.centurylinklabs.watchtower.scope=wiki"
       watchtower:
-        image: containrrr/watchtower
+        image: nickfedor/watchtower
         volumes:
           - /root/.docker/config.json:/config.json:ro
           - /var/run/docker.sock:/var/run/docker.sock:ro

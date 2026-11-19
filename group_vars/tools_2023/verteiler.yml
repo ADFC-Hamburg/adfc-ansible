@@ -32,7 +32,7 @@ docker_compose_project_verteiler:
         labels:
           - "com.centurylinklabs.watchtower.scope=verteiler"
       watchtower:
-        image: containrrr/watchtower
+        image: nickfedor/watchtower
         volumes:
           - /root/.docker/config.json:/config.json:ro
           - /var/run/docker.sock:/var/run/docker.sock:ro

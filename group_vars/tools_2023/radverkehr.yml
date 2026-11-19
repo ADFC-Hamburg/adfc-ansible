@@ -32,7 +32,7 @@ docker_compose_project_radverkehr:
         labels:
           - "com.centurylinklabs.watchtower.scope=radverkehr"
       watchtower:
-        image: containrrr/watchtower
+        image: nickfedor/watchtower
         volumes:
           - /root/.docker/config.json:/config.json:ro
           - /var/run/docker.sock:/var/run/docker.sock:ro
