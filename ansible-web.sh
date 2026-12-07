@@ -34,4 +34,4 @@ echo "remote port: $ANSIBLE_WEB_PORT, locale port: 1$ANSIBLE_WEB_PORT"
 python -mwebbrowser "https://127.0.0.1:1$ANSIBLE_WEB_PORT$ANSIBLE_WEB_SUBDIR" &
 
 echo "connecting to host $ARG ..."
-ssh -p "$ANSIBLE_PORT" -L "1$ANSIBLE_WEB_PORT:$ANSIBLE_HOST:$ANSIBLE_WEB_PORT" root@babelfish.spdns.de
+ssh -p "$ANSIBLE_PORT" -L "1$ANSIBLE_WEB_PORT:$ANSIBLE_HOST:$ANSIBLE_WEB_PORT" root@gst.hamburg.adfc.de
