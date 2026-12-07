@@ -22,12 +22,13 @@ adfc_borg_docker_targets:
   - adfc-hh-bak-1
   - adfc-hh-bak-2
 ssh_users_admins:
+  - alexs
   - falkh
   - georgs
   - lucaf
+  - patrickl
   - svena
   - volkerk
-  - patrickl
 
 # Paketverwaltung
 deb_name_master_pdf_editor: master-pdf-editor-5.7.60-qt5.x86_64.deb
