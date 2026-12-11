@@ -9,11 +9,11 @@ library/__pycache__/
 .vscode/
 __pycache__/
 
-# Galaxy-Rollen aus requirements.yml
+# Galaxy roles from requirements.yml
 roles/jnv.unattended-upgrades/
 roles/geerlingguy.certbot/
 roles/udelarinterior.jitsi_meet/
 roles/nginxinc.nginx/
 
-# Lokaler Cache von ansible-lint
+# Local ansible-lint cache
 .ansible/
