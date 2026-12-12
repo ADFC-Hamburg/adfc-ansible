@@ -37,13 +37,13 @@
     - name: Select backup volumes
       ansible.builtin.set_fact:
         dcp_backup_volumes: >-
-          {{ dcp_all_volumes.hcloud_volume_info
+          {{ (dcp_all_volumes.hcloud_volume_info
              | selectattr('name', 'match', '^backup_')
-             | list
-             + dcp_all_volumes.hcloud_volume_info
+             | list)
+             + (dcp_all_volumes.hcloud_volume_info
              | selectattr('labels.' ~ docker_compose_backup_label, 'defined')
              | selectattr('labels.' ~ docker_compose_backup_label, 'equalto', 'true')
-             | list }}
+             | list) }}
 
     - name: Filter backup volumes by project
       ansible.builtin.set_fact:

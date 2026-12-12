@@ -41,6 +41,10 @@
   vars:
     dcp_node: "{{ dcp_source }}"
     dcp_backup_name: "backup-{{ vol.name }}-{{ dcp_backup_ts }}"
+    dcp_move_backup_volumes: >-
+      {{ dcp_hetzner_volumes
+         if dcp_compose_changed and (compose_project.backup_on_change | default(true))
+         else [] }}
 
 # ---- ab hier Downtime ----
 
@@ -64,6 +68,10 @@
   vars:
     dcp_node: "{{ dcp_source }}"
     dcp_backup_name: "backup-{{ vol.name }}-{{ dcp_backup_ts }}"
+    dcp_move_backup_volumes: >-
+      {{ dcp_hetzner_volumes
+         if dcp_compose_changed and (compose_project.backup_on_change | default(true))
+         else [] }}
 
 - name: Unmount Hetzner volumes on {{ dcp_source }}
   ansible.posix.mount:
