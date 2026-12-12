@@ -1,3 +1,0 @@
----
-- name: Restart Apache
-  ansible.builtin.include_tasks: restart-apache.yml

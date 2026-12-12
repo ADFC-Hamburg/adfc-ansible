@@ -3,7 +3,6 @@
   hosts:
     - backup_clients
     - arbeitsplatz
-    - tools.adfc-hamburg.de
     - dreicx.gst.hamburg.adfc.de
     - nextcloud-srv.gst.hamburg.adfc.de
     - hcloud_server
