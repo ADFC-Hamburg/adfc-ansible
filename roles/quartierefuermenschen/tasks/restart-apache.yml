@@ -1,9 +1,0 @@
----
-- name: Check Syntax
-  ansible.builtin.command: apache2ctl configtest
-  changed_when: false
-
-- name: Restart Apache
-  ansible.builtin.service:
-    name: apache2
-    state: restarted
