@@ -19,10 +19,8 @@ unattended_automatic_reboot_time: 03:00
 
 ansible_python_interpreter: /usr/bin/python3
 ansible_host_macaddress: ff:ff:ff:ff:ff:ff
-ansible_ssh_common_args: -o ProxyCommand="ssh -W %h:%p -q root@babelfish.spdns.de -p 825"
 
 ucs_client_join_primary_fqdn: ucs-master.gst.hamburg.adfc.de
-
 
 ucs_client_join_additional_udm_properties:
   - property: network
@@ -37,3 +35,5 @@ ucs_client_join_additional_udm_properties:
 ucs_client_nfs_mount_dirs:
   - /adfc
   - /home
+
+ansible_ssh_common_args: -o ProxyCommand="ssh -W %h:%p -q root@gst.hamburg.adfc.de -p 922"

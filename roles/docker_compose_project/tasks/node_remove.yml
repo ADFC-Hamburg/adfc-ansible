@@ -1,0 +1,14 @@
+# Stoppt ein (zustandsloses) Projekt auf dcp_node. Das Compose File bleibt
+# liegen (Standby, siehe project.yml).
+- name: Stop {{ compose_project_name }} on {{ dcp_node }}
+  ansible.builtin.command:
+    chdir: "{{ docker_dir }}"
+    argv:
+      - docker
+      - compose
+      - --project-name
+      - "docker-{{ compose_project_name }}"
+      - down
+      - --remove-orphans
+  delegate_to: "{{ dcp_node }}"
+
