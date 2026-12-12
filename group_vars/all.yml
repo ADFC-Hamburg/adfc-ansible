@@ -23,6 +23,7 @@ adfc_borg_docker_targets:
   - adfc-hh-bak-2
 ssh_users_admins:
   - alexs
+  - christianf
   - falkh
   - georgs
   - lucaf
