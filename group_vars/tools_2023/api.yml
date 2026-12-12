@@ -4,6 +4,11 @@ docker_compose_project_api:
   domains:
     - api.hamburg.adfc.de
   internal_port: 3500
+  hetzner_volumes:
+    - name: api_data
+      size_gb: 10 # Minimum bei Hetzner
+      location: nbg1
+      mount: /var/lib/docker/volumes/docker-api_api_data
   compose_block:
     version: "3"
     volumes:
@@ -11,6 +16,7 @@ docker_compose_project_api:
         driver: local
     services:
       api:
+        # renovate: datasource=docker
         image: php:8.3-apache
         restart: unless-stopped
         ports:
@@ -27,7 +33,7 @@ docker_compose_project_api:
         labels:
           - "com.centurylinklabs.watchtower.scope=api"
       watchtower:
-        image: containrrr/watchtower
+        image: nickfedor/watchtower
         volumes:
           - /root/.docker/config.json:/config.json:ro
           - /var/run/docker.sock:/var/run/docker.sock:ro

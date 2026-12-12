@@ -17,6 +17,7 @@ docker_compose_project_web20:
     services:
       web20:
         restart: unless-stopped
+        # renovate: datasource=docker
         image: php:8.2-apache
         ports:
           - "{{ adfc_internal_ip }}:3700:80"
@@ -25,7 +26,7 @@ docker_compose_project_web20:
         labels:
           - "com.centurylinklabs.watchtower.scope=web20"
       watchtower:
-        image: containrrr/watchtower
+        image: nickfedor/watchtower
         volumes:
           - /root/.docker/config.json:/config.json:ro
           - /var/run/docker.sock:/var/run/docker.sock:ro
