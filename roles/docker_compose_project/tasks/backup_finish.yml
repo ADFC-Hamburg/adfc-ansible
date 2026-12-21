@@ -26,8 +26,8 @@
   delegate_to: "{{ dcp_node }}"
 
 - name: Detach backup volume {{ dcp_backup_name }}
-  hetzner.hcloud.hcloud_volume:
+  hetzner.hcloud.volume_attachment:
     api_token: "{{ hcloud_api_token }}"
-    name: "{{ dcp_backup_name }}"
-    state: present
+    volume: "{{ dcp_backup_name }}"
+    state: absent
   delegate_to: localhost

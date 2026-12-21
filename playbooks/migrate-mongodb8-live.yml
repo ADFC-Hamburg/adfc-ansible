@@ -48,7 +48,7 @@
       no_log: true
 
     - name: Neue Hetzner-Volume {{ new_hcloud_volume }} anlegen
-      hetzner.hcloud.hcloud_volume:
+      hetzner.hcloud.volume:
         api_token: "{{ hcloud_api_token }}"
         name: "{{ new_hcloud_volume }}"
         size: 20

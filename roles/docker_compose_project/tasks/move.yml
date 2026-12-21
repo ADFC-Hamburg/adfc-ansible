@@ -92,10 +92,10 @@
   delegate_to: "{{ dcp_source }}"
 
 - name: Detach Hetzner volumes from {{ dcp_source }}
-  hetzner.hcloud.hcloud_volume:
+  hetzner.hcloud.volume_attachment:
     api_token: "{{ hcloud_api_token }}"
-    name: "{{ vol.name }}"
-    state: present
+    volume: "{{ vol.name }}"
+    state: absent
   loop: "{{ dcp_hetzner_volumes }}"
   loop_control:
     loop_var: vol

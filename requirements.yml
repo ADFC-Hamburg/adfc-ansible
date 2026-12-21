@@ -23,4 +23,4 @@ collections:
     source: "https://galaxy.ansible.com"
     version: 1.2.0
   - name: hetzner.hcloud
-    version: 1.10.0
+    version: 7.3.0
