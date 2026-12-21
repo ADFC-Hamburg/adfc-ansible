@@ -81,7 +81,7 @@
   changed_when: false
 
 - name: Get Hetzner volumes
-  hetzner.hcloud.hcloud_volume_info:
+  hetzner.hcloud.volume_info:
     api_token: "{{ hcloud_api_token }}"
   delegate_to: localhost
   register: dcp_volume_info

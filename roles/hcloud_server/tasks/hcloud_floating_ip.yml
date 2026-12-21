@@ -1,6 +1,6 @@
 ---
 - name: Test floating_ips
-  hetzner.hcloud.hcloud_floating_ip_info:
+  hetzner.hcloud.floating_ip_info:
     api_token: "{{ hcloud_api_token }}"
   register: fl_ip_info
   delegate_to: localhost
@@ -13,7 +13,7 @@
     ip4_dig: "{{ lookup('dig', inventory_hostname, 'qtype=A') }}"
     ip6_dig: "{{ lookup('dig', inventory_hostname, 'qtype=AAAA') | regex_replace('::1$', '::/64') }}"
 - name: Assign floating IPv4 to a server
-  hetzner.hcloud.hcloud_floating_ip:
+  hetzner.hcloud.floating_ip:
     api_token: "{{ hcloud_api_token }}"
     id: "{{ hc_ipv4_floating_ip.id }}"
     server: "{{ inventory_hostname }}"
@@ -22,7 +22,7 @@
   delegate_to: localhost
 
 - name: Assign floating IPv6 to a server
-  hetzner.hcloud.hcloud_floating_ip:
+  hetzner.hcloud.floating_ip:
     api_token: "{{ hcloud_api_token }}"
     id: "{{ hc_ipv6_floating_ip.id }}"
     server: "{{ inventory_hostname }}"

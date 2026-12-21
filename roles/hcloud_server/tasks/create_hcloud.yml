@@ -10,7 +10,7 @@
   register: add_keys_files
 
 - name: Add_key
-  hetzner.hcloud.hcloud_ssh_key:
+  hetzner.hcloud.ssh_key:
     api_token: "{{ hcloud_api_token }}"
     name: adfc-ansible-{{ item | relpath(inventory_dir + '/' + key_path) }}
     public_key: "{{ lookup('file', item) }}"
@@ -20,7 +20,7 @@
   register: ssh_hcloud_add_key
 
 - name: Create_host
-  hetzner.hcloud.hcloud_server:
+  hetzner.hcloud.server:
     api_token: "{{ hcloud_api_token }}"
     name: "{{ inventory_hostname }}"
     server_type: "{{ hcloud_server_type }}"
@@ -35,7 +35,7 @@
   ignore_errors: "{{ hcloud_failure_server_location != 'NONE' }}"
 
 - name: Create host on failure
-  hetzner.hcloud.hcloud_server:
+  hetzner.hcloud.server:
     api_token: "{{ hcloud_api_token }}"
     name: "{{ inventory_hostname }}"
     server_type: "{{ hcloud_server_type }}"

@@ -1,7 +1,7 @@
 # Legt für ein Hetzner Volume (vol) ein Backup Volume an und kopiert die Daten
 # ein erstes Mal, während die Anwendung noch läuft.
 - name: Create backup volume {{ dcp_backup_name }}
-  hetzner.hcloud.hcloud_volume:
+  hetzner.hcloud.volume:
     api_token: "{{ hcloud_api_token }}"
     name: "{{ dcp_backup_name }}"
     size: "{{ vol.size_gb }}"

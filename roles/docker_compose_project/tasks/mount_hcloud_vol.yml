@@ -3,7 +3,7 @@
     dcp_vol_is_new: "{{ vol.name not in (dcp_hcloud_volumes | map(attribute='name') | list) }}"
 
 - name: Create Hetzner volume
-  hetzner.hcloud.hcloud_volume:
+  hetzner.hcloud.volume:
     api_token: "{{ hcloud_api_token }}"
     name: "{{ vol.name }}"
     size: "{{ vol.size_gb }}"
